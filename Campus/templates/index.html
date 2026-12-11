@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Placement Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">AU</div>
+      <div><strong>Campus<span class="brand-light">Connect</span></strong><span>PLACEMENT INTELLIGENCE</span></div>
+    </div>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav>
+      <button class="nav-item active" data-view="overview" title="Overview"><span>▦</span> Overview</button>
+      <button class="nav-item" data-view="students" title="Student directory"><span>⌕</span> Student directory</button>
+      <button class="nav-item" data-view="readiness" title="Skills and readiness"><span>◎</span> Skills & readiness</button>
+      <button class="nav-item" data-view="interventions" title="Action plans"><span>✓</span> Action plans</button>
+      <button class="nav-item" data-view="assistant" title="Insight assistant"><span>✦</span> Insight assistant</button>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="demo-dot"></span>
+      <div><strong>Demo environment</strong><small>Synthetic data only</small></div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div class="breadcrumb"><span>Alliance University</span><i>/</i><span id="page-title">Overview</span></div>
+      <div class="top-actions">
+        <div class="term-label"><span class="live-dot"></span><span>PLACEMENT OFFICE</span></div>
+        <select id="role-select" aria-label="Current role">
+          <option value="placement-officer">Placement Officer</option>
+          <option value="training-coordinator">Training Coordinator</option>
+          <option value="administrator">Administrator</option>
+        </select>
+        <div class="user-avatar" aria-label="Placement Office">PO</div>
+      </div>
+    </header>
+
+    <section id="overview-view" class="view active">
+      <div class="welcome-row">
+        <div><p class="eyebrow">UNIVERSITY PLACEMENT ANALYTICS</p><h1>Welcome back, Placement Office</h1><p class="welcome-copy">A clear view of student outcomes, readiness signals, and opportunities to support your cohort.</p></div>
+        <div class="welcome-actions">
+          <label class="secondary-btn upload-button"><span>↑</span> Import data<input id="upload-input" type="file" accept=".csv,.xlsx,.xls" hidden></label>
+          <div class="export-menu"><button class="secondary-btn" id="export-menu-btn">Export report <span>⌄</span></button><div class="export-options"><button id="export-btn">Download CSV</button><button id="export-pdf-btn">Download PDF</button></div></div>
+        </div>
+      </div>
+      <div class="notice"><span>i</span><p><strong>Demo workspace.</strong> All student records are synthetic. Replace with institution-authorized data before operational use.</p><span class="notice-tag">DEMO DATA</span></div>
+      <div class="metrics">
+        <article class="metric-card"><div class="metric-top"><span class="metric-icon blue">♙</span><span class="metric-period">ALL COHORTS</span></div><span class="metric-label">Students tracked</span><strong id="metric-total">—</strong><small>Student records in workspace</small></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-icon green">✓</span><span class="metric-period">OUTCOMES</span></div><span class="metric-label">Students placed</span><strong id="metric-placed">—</strong><small>Recorded placement outcomes</small></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-icon amber">%</span><span class="metric-period">COHORT INDICATOR</span></div><span class="metric-label">Placement rate</span><strong id="metric-rate">—</strong><small>Placed students / tracked students</small></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-icon violet">◈</span><span class="metric-period">EVIDENCE COVERAGE</span></div><span class="metric-label">Skills recorded</span><strong id="metric-skills">—</strong><small id="metric-skills-note">Students with skill evidence</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel chart-panel">
+          <div class="panel-head"><div><p class="eyebrow">OUTCOME DISTRIBUTION</p><h2>Placement by branch</h2><p class="panel-subtitle">A comparative view of recorded student outcomes</p></div><button class="text-action" data-go="students">View students <span>→</span></button></div>
+          <div id="branch-chart" class="bar-chart"></div>
+          <div class="chart-footnote"><span><i class="legend-dot"></i> Placement rate</span><span id="branch-summary">—</span></div>
+        </article>
+        <article class="panel coverage-panel">
+          <div class="panel-head"><div><p class="eyebrow">DATA COMPLETENESS</p><h2>Readiness evidence</h2><p class="panel-subtitle">Coverage across the student records</p></div></div>
+          <div class="coverage-item"><div><span>Skill profiles</span><strong id="skill-coverage">—</strong></div><div class="coverage-track"><span id="skill-coverage-bar"></span></div></div>
+          <div class="coverage-item"><div><span>Internship records</span><strong id="internship-coverage">—</strong></div><div class="coverage-track"><span id="internship-coverage-bar"></span></div></div>
+          <div class="coverage-note"><span>i</span><p>Missing evidence is shown as unrecorded—not treated as a zero score.</p></div>
+        </article>
+      </div>
+      <div class="lower-grid">
+        <article class="panel branch-table-panel"><div class="panel-head"><div><p class="eyebrow">BRANCH PERFORMANCE</p><h2>Outcome summary</h2></div><span id="branch-count" class="count-badge">—</span></div><div id="branch-table" class="branch-table"></div></article>
+        <article class="panel action-panel"><div class="panel-head"><div><p class="eyebrow">WORKSPACE TOOLS</p><h2>Common tasks</h2></div></div>
+          <button id="train-btn" class="action-row"><span class="action-icon">◉</span><div><strong>Train placement model</strong><small>Build a baseline from available outcomes</small></div><b>›</b></button>
+          <button class="action-row" data-go="students"><span class="action-icon">⌕</span><div><strong>Search student directory</strong><small>Review a student's verified evidence</small></div><b>›</b></button>
+          <button class="action-row" data-go="interventions"><span class="action-icon">✓</span><div><strong>Plan student support</strong><small>Create an action for officer review</small></div><b>›</b></button>
+        </article>
+      </div>
+    </section>
+
+    <section id="students-view" class="view">
+      <div class="search-layout">
+        <article class="panel search-panel">
+          <div class="search-box"><span>⌕</span><input id="student-search" placeholder="Search name or registration ID"><kbd>/</kbd></div>
+          <div id="student-list" class="student-list"></div>
+        </article>
+        <article id="profile-panel" class="panel profile-panel">
+          <div class="empty-state"><div>⌕</div><h2>Select a student</h2><p>Choose a student to view academics, evidence and advisory scores.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="readiness-view" class="view">
+      <div class="panel readiness-panel">
+        <div class="panel-head"><div><p class="eyebrow">Skills-to-role matrix</p><h2>Readiness analysis</h2></div></div>
+        <div class="form-row">
+          <label>Student ID<input id="gap-student" placeholder="STU0001"></label>
+          <label>Target role<select id="gap-role"><option>Software Engineering</option><option>Data Analysis</option><option>Testing</option></select></label>
+          <button id="gap-btn" class="primary-btn">Analyze gaps</button>
+        </div>
+        <div id="gap-results" class="gap-results"></div>
+      </div>
+    </section>
+
+    <section id="interventions-view" class="view">
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-head"><div><p class="eyebrow">Create action</p><h2>New intervention</h2></div></div>
+          <form id="intervention-form" class="stack-form">
+            <label>Student ID<input name="student_id" required placeholder="STU0001"></label>
+            <label>Recommended action<textarea name="recommendation" required placeholder="Schedule a DSA workshop and mock interview"></textarea></label>
+            <label>Owner<input name="owner" placeholder="Training Coordinator"></label>
+            <label>Target date<input name="target_date" type="date"></label>
+            <button class="primary-btn" type="submit">Submit for approval</button>
+          </form>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><p class="eyebrow">Human review</p><h2>Intervention guardrail</h2></div></div>
+          <div class="guardrail"><span>✓</span><p><strong>No action is final</strong><br>Every recommendation must be reviewed and approved by an authorized officer before execution.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="assistant-view" class="view">
+      <article class="panel assistant-panel">
+        <div class="assistant-head"><div class="brand-mark">AI</div><div><p class="eyebrow">Traceable analytics</p><h2>Placement Assistant</h2></div></div>
+        <div id="chat-thread" class="chat-thread">
+          <div class="assistant-message">Ask about placement outcomes, branch trends, or the current cohort. Answers are generated only from approved aggregate queries.</div>
+        </div>
+        <form id="ask-form" class="chat-input"><input id="ask-input" placeholder="Which branch has the strongest placement result?" required><button type="submit">Send</button></form>
+      </article>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
